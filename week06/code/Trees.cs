@@ -49,5 +49,20 @@ public static class Trees
     private static void InsertMiddle(int[] sortedNumbers, int first, int last, BinarySearchTree bst)
     {
         // TODO Start Problem 5
+        // Base Case：目前範圍已經沒有數字
+    if (first > last)
+        return;
+
+    // 找出目前範圍的中間位置
+    int middle = (first + last) / 2;
+
+    // 將中間的數字加入 BST
+    bst.Insert(sortedNumbers[middle]);
+
+    // 遞迴處理左半邊
+    InsertMiddle(sortedNumbers, first, middle - 1, bst);
+
+    // 遞迴處理右半邊
+    InsertMiddle(sortedNumbers, middle + 1, last, bst);
     }
 }

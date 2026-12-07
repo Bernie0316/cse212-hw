@@ -81,6 +81,15 @@ public class BinarySearchTree : IEnumerable<int>
     private void TraverseBackward(Node? node, List<int> values)
     {
         // TODO Problem 3
+        if (node is not null)
+        {
+            // 先走訪右子樹（較大的數字）
+            TraverseBackward(node.Right, values);
+            // 加入目前節點
+            values.Add(node.Data);
+            // 最後走訪左子樹（較小的數字）
+            TraverseBackward(node.Left, values);
+        }
     }
 
     /// <summary>
